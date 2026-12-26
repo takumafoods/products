@@ -920,11 +920,12 @@ function prog(){const m=document.documentElement.scrollHeight-innerHeight;pg_.st
 addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);addEventListener('hashchange',()=>setTimeout(prog,0));q.addEventListener('input',()=>setTimeout(prog,0));prog();
 const UI={ja:['商品名で検索','ページ上部へ戻る','株式会社タクマ食品 公式サイト'],en:['Search products','Back to top','TAKUMA FOODS CO.,LTD. official website']};
 function setLang(l,save){LG=l;document.body.classList.toggle('en',l==='en');document.documentElement.lang=l==='en'?'en':'ja';
+document.querySelector('.pbtn').setAttribute('href',l==='en'?'print_en.html':'print.html');
 q.placeholder=UI[l][0];document.getElementById('totop').setAttribute('aria-label',UI[l][1]);document.querySelector('.logo-link').setAttribute('aria-label',UI[l][2]);
 document.querySelectorAll('.lsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
 if(save){try{localStorage.setItem('tk-lang',l)}catch(_){}}cur=-2;reqact()}
 document.querySelectorAll('.lsw button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
-{let l0='ja';try{l0=localStorage.getItem('tk-lang')==='en'?'en':'ja'}catch(_){}if(/[?&]lang=en/.test(location.search))l0='en';if(l0==='en')setLang('en',false)}
+{let l0='ja';try{l0=localStorage.getItem('tk-lang')==='en'?'en':'ja'}catch(_){}if(/[?&]lang=en\b/.test(location.search))l0='en';if(l0==='en')setLang('en',false)}
 const tt=document.getElementById('totop');
 function tts(){tt.classList.toggle('show',document.body.classList.contains('list')&&scrollY>600)}
 addEventListener('scroll',tts,{passive:true});addEventListener('hashchange',tts);tts();
